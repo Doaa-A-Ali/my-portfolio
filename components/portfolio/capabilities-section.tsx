@@ -57,7 +57,7 @@ const techStack = [
 
 export function CapabilitiesSection() {
   return (
-    <section id="capabilities" className="relative py-20 px-4">
+    <section id="capabilities" className="relative py-20 px-4 border-t border-white/10">
       <motion.div
         className="max-w-6xl mx-auto"
         variants={containerVariants}
@@ -67,7 +67,7 @@ export function CapabilitiesSection() {
       >
         {/* Section Header */}
         <motion.div variants={itemVariants} className="text-center mb-12">
-          <span className="text-[#00E5FF] text-xs font-medium tracking-wider uppercase">
+          <span className="text-(--neon-cyan)] text-xs font-medium tracking-wider uppercase">
             Capabilities
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-white mt-2 mb-4">
@@ -90,25 +90,25 @@ export function CapabilitiesSection() {
                   : capability.color === "purple"
                   ? "glass-card-purple"
                   : "glass-card-green"
-              } rounded-2xl p-6 group hover:translate-y-[-4px] transition-transform duration-300`}
+              } rounded-2xl p-6 group hover:translate-y-1 transition-transform duration-300`}
             >
               {/* Icon */}
               <div
                 className={`w-12 h-12 rounded-xl ${
                   capability.color === "cyan"
-                    ? "bg-[#00E5FF]/10"
-                    : capability.color === "purple"
-                    ? "bg-[#B026FF]/10"
-                    : "bg-[#22C55E]/10"
+                  ? "bg-(--neon-cyan)]/10"
+                  : capability.color === "purple"
+                  ? "bg-(--neon-purple)]/10"
+                  : "bg-(--neon-green)]/10"
                 } flex items-center justify-center mb-4`}
               >
                 <capability.icon
                   className={`w-6 h-6 ${
                     capability.color === "cyan"
-                      ? "text-[#00E5FF]"
+                      ? "text-(--neon-cyan)]"
                       : capability.color === "purple"
-                      ? "text-[#B026FF]"
-                      : "text-[#22C55E]"
+                      ? "text-(--neon-purple)]"
+                      : "text-(--neon-green)]"
                   }`}
                 />
               </div>
@@ -128,10 +128,10 @@ export function CapabilitiesSection() {
                 <motion.div
                   className={`h-full rounded-full ${
                     capability.color === "cyan"
-                      ? "bg-gradient-to-r from-[#00E5FF] to-[#00B8D4]"
+                      ? "bg-linear-to-r from-primary to-(--neon-cyan)"
                       : capability.color === "purple"
-                      ? "bg-gradient-to-r from-[#B026FF] to-[#9333EA]"
-                      : "bg-gradient-to-r from-[#22C55E] to-[#16A34A]"
+                      ? "bg-linear-to-r from-secondary to-(--neon-purple)"
+                      : "bg-linear-to-r from-(--neon-green) to-(--neon-green)"
                   }`}
                   initial={{ width: 0 }}
                   whileInView={{ width: `${capability.progress}%` }}
@@ -152,16 +152,16 @@ export function CapabilitiesSection() {
             {techStack.map((tech, index) => (
               <motion.div
                 key={index}
-                className="glass-card rounded-xl p-4 text-center group hover:border-[#00E5FF]/30 transition-colors"
+                className="glass-card rounded-xl p-4 text-center group hover:border-(--neon-cyan)]/30 transition-colors"
                 whileHover={{ scale: 1.05 }}
               >
-                <tech.icon className="w-8 h-8 text-[#00E5FF] mx-auto mb-2 group-hover:text-[#B026FF] transition-colors" />
+                <tech.icon className="w-8 h-8 text-(--neon-cyan)] mx-auto mb-2 group-hover:text-(--neon-purple)] transition-colors" />
                 <div className="text-white text-sm font-medium mb-2">
                   {tech.name}
                 </div>
                 <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden">
                   <motion.div
-                    className="h-full bg-gradient-to-r from-[#00E5FF] to-[#B026FF] rounded-full"
+                    className="h-full bg-linear-to-r from-primary to-secondary rounded-full"
                     initial={{ width: 0 }}
                     whileInView={{ width: `${tech.level}%` }}
                     transition={{ duration: 0.8, delay: index * 0.1 }}

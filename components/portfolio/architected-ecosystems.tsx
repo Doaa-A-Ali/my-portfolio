@@ -1,7 +1,7 @@
 "use client"
 
-import { useRef } from "react"
-import { motion, useScroll, useTransform } from "framer-motion"
+import { useRef, useState, useEffect } from "react"
+import { motion, useScroll, useTransform, useSpring } from "framer-motion"
 import { ExternalLink, Layers, Cpu, Database, Users, Globe, Briefcase } from "lucide-react"
 
 const projects = [
@@ -12,10 +12,10 @@ const projects = [
     role: "Founder & Full-Stack Builder",
     status: "Live & Scaling",
     href: "https://code2lead.me",
-    accentColor: "#00E5FF",
-    borderClass: "border-t-[#00E5FF]",
-    glowColor: "rgba(0,229,255,0.15)",
-    shadowColor: "rgba(0,229,255,0.3)",
+    accentColor: "var(--neon-cyan)",
+    borderClass: "border-t-[var(--neon-cyan)]",
+    glowColor: "rgba(var(--neon-cyan-rgb),0.15)",
+    shadowColor: "rgba(var(--neon-cyan-rgb),0.3)",
     icon: Users,
     problem: "Fragmented learning paths lacking real-world project experience and mentorship connectivity.",
     solution: "An integrated platform with structured learning, live projects, and direct mentor engagement.",
@@ -26,9 +26,7 @@ const projects = [
       { label: "Projects Shipped", value: "12+" },
       { label: "Uptime", value: "99.9%" },
     ],
-    // Front-end mockup bars
     mockupBars: [40, 65, 45, 80, 55, 70, 60],
-    // Backend architecture nodes
     archNodes: ["Auth Service", "API Gateway", "MongoDB", "Redis Cache", "CDN Layer"],
   },
   {
@@ -38,10 +36,10 @@ const projects = [
     role: "Co-Founder & Frontend Lead",
     status: "Live",
     href: "#",
-    accentColor: "#B026FF",
-    borderClass: "border-t-[#B026FF]",
-    glowColor: "rgba(176,38,255,0.15)",
-    shadowColor: "rgba(176,38,255,0.3)",
+    accentColor: "var(--neon-purple)",
+    borderClass: "border-t-[var(--neon-purple)]",
+    glowColor: "rgba(var(--neon-purple-rgb),0.15)",
+    shadowColor: "rgba(var(--neon-purple-rgb),0.3)",
     icon: Globe,
     problem: "Disconnected travel discovery with no unified platform for Syrian tourism experiences.",
     solution: "A full-stack tourism platform with rich UI flows, booking logic, and real-time availability.",
@@ -62,10 +60,10 @@ const projects = [
     role: "Frontend Developer",
     status: "Live",
     href: "#",
-    accentColor: "#22C55E",
-    borderClass: "border-t-[#22C55E]",
-    glowColor: "rgba(34,197,94,0.15)",
-    shadowColor: "rgba(34,197,94,0.3)",
+    accentColor: "var(--neon-green)",
+    borderClass: "border-t-[var(--neon-green)]",
+    glowColor: "rgba(var(--neon-green-rgb),0.15)",
+    shadowColor: "rgba(var(--neon-green-rgb),0.3)",
     icon: Briefcase,
     problem: "Complex hiring workflows with no performant dashboard to handle high-volume data flows.",
     solution: "Responsive dashboards with deep API integration, real-time filters, and optimized rendering.",
@@ -81,40 +79,97 @@ const projects = [
   },
 ]
 
-function ProjectCard({ project, index }: { project: typeof projects[0]; index: number }) {
-  const cardRef = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: cardRef,
-    offset: ["start end", "end start"],
-  })
+function ProjectCard({ 
+  project, 
+  index, 
+  scrollYProgress, 
+  totalProjects, 
+  isMobile 
+}: { 
+  project: typeof projects[0]; 
+  index: number; 
+  scrollYProgress: any; 
+  totalProjects: number; 
+  isMobile: boolean 
+}) {
+  
+  // Mobile Fallback: Simple static layout
+  if (isMobile) {
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-50px" }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="relative mb-8 rounded-2xl overflow-hidden border-t-2 bg-background shadow-[0_20px_40px_-15px_rgba(0,0,0,0.8)]"
+        style={{
+          borderTopColor: project.accentColor,
+        }}
+      >
+         <div className="relative z-10 p-8">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+              <div className="flex items-center gap-5">
+                <span className="text-5xl font-black leading-none" style={{ color: project.accentColor }}>{project.number}</span>
+                <div>
+                   <h3 className="text-2xl font-bold text-white">{project.title}</h3>
+                   <p className="text-white/40 text-sm">{project.subtitle}</p>
+                </div>
+              </div>
+            </div>
+             <p className="text-white/60 text-sm leading-relaxed mb-4">{project.problem}</p>
+             <p className="text-white/60 text-sm leading-relaxed">{project.solution}</p>
+         </div>
+      </motion.div>
+    );
+  }
 
-  // X-Ray reveal: front-end mockup fades out, backend arch fades in
-  const frontOpacity = useTransform(scrollYProgress, [0.3, 0.6], [1, 0])
-  const backOpacity = useTransform(scrollYProgress, [0.3, 0.6], [0, 1])
-  const frontY = useTransform(scrollYProgress, [0.3, 0.6], [0, -20])
-  const backY = useTransform(scrollYProgress, [0.3, 0.6], [20, 0])
+  // --- Desktop Stacking Logic ---
+  const start = index / totalProjects;
+  
+  // Internal animation ref for the X-Ray effect (keeps it tied to the card itself, not the whole section)
+  const innerCardRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: innerScrollProgress } = useScroll({
+      target: innerCardRef,
+      offset: ["start end", "end start"],
+  });
+
+  // Scale down the card slightly when the NEXT card starts covering it
+  const scale = useTransform(scrollYProgress, [(index + 0.2) / totalProjects, (index + 1) / totalProjects], [1, 0.95]);
+  const springScale = useSpring(scale, { stiffness: 100, damping: 30 });
+
+  // Dim the underlying card slightly when covered, but keep it mostly opaque so the tab is readable
+  const opacity = useTransform(scrollYProgress, [(index + 0.2) / totalProjects, (index + 1) / totalProjects], [1, 0.7]);
+  
+  // X-Ray reveal tied to inner scroll
+  const xRayFrontOpacity = useTransform(innerScrollProgress, [0.3, 0.6], [1, 0]);
+  const xRayBackOpacity = useTransform(innerScrollProgress, [0.3, 0.6], [0, 1]);
+  const xRayFrontY = useTransform(innerScrollProgress, [0.3, 0.6], [0, -20]);
+  const xRayBackY = useTransform(innerScrollProgress, [0.3, 0.6], [20, 0]);
 
   return (
-    <div
-      ref={cardRef}
-      className="sticky top-[10vh] mb-8"
-      style={{ zIndex: 10 + index }}
+    <motion.div
+      // The crucial sticky setup from your original code, enhanced with dynamic top offset for tabs
+      className="sticky mb-12 will-change-transform will-change-opacity"
+      style={{
+        top: `calc(10vh + ${index * 60}px)`, // Adjust 60px to change how much of the "tab" shows
+        zIndex: 10 + index, // Ensure new cards stack ON TOP
+        scale: springScale,
+        opacity: opacity,
+        transformOrigin: "top center"
+      }}
     >
-      <motion.div
-        initial={{ opacity: 0, y: 60 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 0.7, ease: "easeOut", delay: index * 0.05 }}
+      <div 
+        ref={innerCardRef}
         className="relative rounded-3xl overflow-hidden border-t-2"
         style={{
           borderTopColor: project.accentColor,
-          background: "rgba(11,17,32,0.85)",
-          backdropFilter: "blur(24px)",
-          WebkitBackdropFilter: "blur(24px)",
-          boxShadow: `0 0 0 1px rgba(255,255,255,0.06), 0 32px 80px -20px ${project.shadowColor}, inset 0 1px 0 rgba(255,255,255,0.08)`,
+          // CRITICAL: Solid background. No transparency. No blur. This stops text bleeding.
+          background: "var(--background)", 
+          // Heavy shadow to separate the layers cleanly
+          boxShadow: `0 -15px 50px -10px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.05)`,
         }}
       >
-        {/* Ambient glow behind card */}
+        {/* Ambient glow behind card (constrained inside the card) */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
@@ -122,7 +177,7 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
           }}
         />
 
-        <div className="relative z-10 p-8 md:p-10">
+        <div className="relative z-10 p-8 md:p-10 pointer-events-auto">
           {/* Top bar: number + title + live badge + CTA */}
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
             <div className="flex items-center gap-5">
@@ -135,30 +190,30 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
               <div>
                 <div className="flex items-center gap-3 mb-1">
                   <h3 className="text-2xl md:text-3xl font-bold text-white">{project.title}</h3>
-                  <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#22C55E]/10 border border-[#22C55E]/30">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E] animate-pulse" />
-                    <span className="text-[#22C55E] text-xs font-medium">{project.status}</span>
+                  <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-(--neon-green)/10 border border-(--neon-green)/30">
+                    <span className="w-1.5 h-1.5 rounded-full bg-(--neon-green) animate-pulse" />
+                    <span className="text-(--neon-green) text-xs font-medium">{project.status}</span>
                   </div>
                 </div>
                 <p className="text-white/40 text-sm">{project.subtitle} · {project.role}</p>
               </div>
             </div>
 
-            <motion.a
+            <a
               href={project.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-5 py-2.5 rounded-full border text-sm font-medium transition-all"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-full border text-sm font-medium transition-all hover:scale-105"
               style={{
                 borderColor: `${project.accentColor}50`,
                 color: project.accentColor,
                 background: `${project.accentColor}10`,
+                boxShadow: `0 0 10px ${project.accentColor}20`
               }}
-              whileHover={{ scale: 1.04, boxShadow: `0 0 20px ${project.accentColor}40` }}
             >
               <ExternalLink className="w-4 h-4" />
               Live Project
-            </motion.a>
+            </a>
           </div>
 
           {/* Main content grid */}
@@ -217,7 +272,7 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
             </div>
 
             {/* Right: X-Ray visual panel */}
-            <div className="relative rounded-2xl overflow-hidden min-h-[280px]" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)" }}>
+            <div className="relative rounded-2xl overflow-hidden min-h-70" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)" }}>
               {/* Grid bg */}
               <div
                 className="absolute inset-0 opacity-10"
@@ -230,7 +285,7 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
               {/* FRONT: UI Mockup */}
               <motion.div
                 className="absolute inset-0 p-5 flex flex-col gap-3"
-                style={{ opacity: frontOpacity, y: frontY }}
+                style={{ opacity: xRayFrontOpacity, y: xRayFrontY }}
               >
                 <div className="flex items-center gap-2 mb-1">
                   <div className="flex gap-1.5">
@@ -273,7 +328,7 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
               {/* BACK: Architecture Diagram */}
               <motion.div
                 className="absolute inset-0 p-5 flex flex-col justify-center gap-4"
-                style={{ opacity: backOpacity, y: backY }}
+                style={{ opacity: xRayBackOpacity, y: xRayBackY }}
               >
                 <p className="text-xs font-semibold uppercase tracking-widest text-center mb-2" style={{ color: project.accentColor }}>
                   Backend Architecture
@@ -311,34 +366,34 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
             </div>
           </div>
         </div>
-      </motion.div>
-    </div>
+      </div>
+    </motion.div>
   )
 }
 
 export function ArchitecturedEcosystems() {
   const sectionRef = useRef<HTMLDivElement>(null)
+  
+  // Track scroll for the entire section to manage the scaling depth effect
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end end"],
   })
 
-  // Scale + opacity for each card as next one overlaps
-  const card0Scale = useTransform(scrollYProgress, [0, 0.33, 0.66], [1, 0.94, 0.88])
-  const card0Opacity = useTransform(scrollYProgress, [0, 0.33, 0.66], [1, 0.7, 0.4])
-  const card1Scale = useTransform(scrollYProgress, [0.2, 0.5, 0.8], [1, 0.94, 0.88])
-  const card1Opacity = useTransform(scrollYProgress, [0.2, 0.5, 0.8], [1, 0.7, 0.4])
-  const card2Scale = useTransform(scrollYProgress, [0.5, 1], [1, 0.96])
-  const card2Opacity = useTransform(scrollYProgress, [0.5, 1], [1, 1])
+  const [isMobile, setIsMobile] = useState(false);
 
-  const cardMotionProps = [
-    { scale: card0Scale, opacity: card0Opacity },
-    { scale: card1Scale, opacity: card1Opacity },
-    { scale: card2Scale, opacity: card2Opacity },
-  ]
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   return (
-    <section id="projects" ref={sectionRef} className="relative py-20 px-4">
+    // Extra padding bottom ensures the last card has enough space to be scrolled past
+    <section id="projects" ref={sectionRef} className="relative py-20 px-4 pb-[30vh] border-t border-white/10">
       <div className="max-w-5xl mx-auto">
         {/* Section header */}
         <motion.div
@@ -346,7 +401,7 @@ export function ArchitecturedEcosystems() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mb-16 text-center"
+          className="mb-16 text-center pt-10"
         >
           <span className="text-[#00E5FF] text-xs font-semibold tracking-[0.2em] uppercase">
             Architected Ecosystems
@@ -359,19 +414,17 @@ export function ArchitecturedEcosystems() {
           </p>
         </motion.div>
 
-        {/* Sticky stacking cards */}
-        <div className="relative" style={{ paddingBottom: "20vh" }}>
+        {/* Sticky stacking container */}
+        <div className="relative">
           {projects.map((project, index) => (
-            <motion.div
-              key={project.number}
-              style={{
-                scale: cardMotionProps[index].scale,
-                opacity: cardMotionProps[index].opacity,
-                transformOrigin: "top center",
-              }}
-            >
-              <ProjectCard project={project} index={index} />
-            </motion.div>
+            <ProjectCard 
+              key={project.number} 
+              project={project} 
+              index={index} 
+              scrollYProgress={scrollYProgress}
+              totalProjects={projects.length}
+              isMobile={isMobile}
+            />
           ))}
         </div>
       </div>

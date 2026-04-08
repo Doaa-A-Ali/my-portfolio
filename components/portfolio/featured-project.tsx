@@ -39,7 +39,7 @@ const features = [
 
 export function FeaturedProject() {
   return (
-    <section id="projects" className="relative py-20 px-4">
+    <section id="projects" className="relative py-20 px-4 border-t border-white/10">
       <motion.div
         className="max-w-6xl mx-auto"
         variants={containerVariants}
@@ -49,7 +49,7 @@ export function FeaturedProject() {
       >
         {/* Section Header */}
         <motion.div variants={itemVariants} className="mb-8">
-          <span className="text-[#00E5FF] text-xs font-medium tracking-wider uppercase">
+          <span className="text-(--neon-cyan) text-xs font-medium tracking-wider uppercase">
             Case Study
           </span>
         </motion.div>
@@ -67,9 +67,9 @@ export function FeaturedProject() {
                 <h2 className="text-3xl md:text-4xl font-bold text-white">
                   Code2Lead Ecosystem
                 </h2>
-                <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-[#22C55E]/10 border border-[#22C55E]/30">
-                  <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" />
-                  <span className="text-[#22C55E] text-xs font-medium">Live & Scaling</span>
+                <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-(--neon-green)/10 border border-(--neon-green)]/30">
+                  <span className="w-2 h-2 rounded-full bg-(--neon-green) animate-pulse" />
+                  <span className="text-(--neon-green) text-xs font-medium">Live & Scaling</span>
                 </div>
               </div>
 
@@ -83,7 +83,7 @@ export function FeaturedProject() {
                 href="https://code2lead.me"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-[#00E5FF] hover:text-[#00E5FF]/80 mb-8"
+                className="inline-flex items-center gap-2 text-(--neon-cyan)] hover:text-(--neon-cyan)]/80 mb-8"
                 whileHover={{ x: 5 }}
               >
                 <span className="text-sm">code2lead.me</span>
@@ -93,7 +93,7 @@ export function FeaturedProject() {
               {/* Problem / Solution */}
               <div className="grid sm:grid-cols-2 gap-6 mb-8">
                 <div className="glass-card rounded-xl p-4">
-                  <h4 className="text-[#EC4899] text-xs font-medium uppercase tracking-wider mb-2">
+                  <h4 className="text-(--neon-purple)] text-xs font-medium uppercase tracking-wider mb-2">
                     The Problem
                   </h4>
                   <p className="text-white/60 text-sm">
@@ -101,7 +101,7 @@ export function FeaturedProject() {
                   </p>
                 </div>
                 <div className="glass-card rounded-xl p-4">
-                  <h4 className="text-[#22C55E] text-xs font-medium uppercase tracking-wider mb-2">
+                  <h4 className="text-(--neon-green)] text-xs font-medium uppercase tracking-wider mb-2">
                     The Solution
                   </h4>
                   <p className="text-white/60 text-sm">
@@ -121,7 +121,7 @@ export function FeaturedProject() {
                       key={index}
                       className="flex items-center gap-2 text-white/70 text-sm"
                     >
-                      <CheckCircle className="w-4 h-4 text-[#00E5FF]" />
+                      <CheckCircle className="w-4 h-4 text-(--neon-cyan)]" />
                       <span>{feature.text}</span>
                     </div>
                   ))}
@@ -132,7 +132,7 @@ export function FeaturedProject() {
             {/* Right Visual */}
             <div className="relative">
               {/* Mockup Container */}
-              <div className="glass-card rounded-2xl p-4 h-full min-h-[300px] flex flex-col">
+              <div className="glass-card rounded-2xl p-4 h-full min-h-75 flex flex-col">
                 {/* Browser Chrome */}
                 <div className="flex items-center gap-2 mb-4">
                   <div className="flex gap-1.5">
@@ -148,29 +148,29 @@ export function FeaturedProject() {
                 </div>
                 
                 {/* Dashboard Preview */}
-                <div className="flex-1 bg-gradient-to-br from-[#0a0f1a] to-[#0B1120] rounded-xl p-4 relative overflow-hidden">
+                <div className="flex-1 bg-linear-to-br from-background to-card rounded-xl p-4 relative overflow-hidden">
                   {/* Grid Background */}
                   <div className="absolute inset-0 opacity-20">
-                    <div className="w-full h-full bg-[linear-gradient(rgba(0,229,255,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(0,229,255,0.1)_1px,transparent_1px)] bg-[size:20px_20px]" />
+                    <div className="w-full h-full bg-[linear-gradient(rgba(var(--neon-cyan-rgb),0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(var(--neon-cyan-rgb),0.1)_1px,transparent_1px)] bg-size-[20px_20px]" />
                   </div>
                   
                   {/* Dashboard Elements */}
                   <div className="relative z-10 space-y-3">
                     <div className="flex gap-3">
-                      <div className="flex-1 h-16 rounded-lg bg-gradient-to-r from-[#00E5FF]/20 to-[#B026FF]/20 border border-[#00E5FF]/20" />
+                      <div className="flex-1 h-16 rounded-lg bg-linear-to-r from-(--neon-cyan)]/20 to-(--neon-purple)]/20 border border-(--neon-cyan)]/20" />
                       <div className="flex-1 h-16 rounded-lg bg-white/5 border border-white/10" />
                     </div>
                     <div className="h-24 rounded-lg bg-white/5 border border-white/10 flex items-end p-3 gap-2">
                       {[40, 65, 45, 80, 55, 70, 60].map((h, i) => (
                         <div
                           key={i}
-                          className="flex-1 rounded-t bg-gradient-to-t from-[#00E5FF] to-[#B026FF]"
+                          className="flex-1 rounded-t bg-linear-to-t from-(--neon-cyan)] to-(--neon-purple)]"
                           style={{ height: `${h}%` }}
                         />
                       ))}
                     </div>
                     <div className="flex gap-3">
-                      <div className="w-1/3 h-12 rounded-lg bg-[#22C55E]/20 border border-[#22C55E]/30" />
+                      <div className="w-1/3 h-12 rounded-lg bg-(--neon-green)]/20 border border-(--neon-green)]/30" />
                       <div className="flex-1 h-12 rounded-lg bg-white/5 border border-white/10" />
                     </div>
                   </div>
@@ -178,10 +178,10 @@ export function FeaturedProject() {
                   {/* Floating Numbers */}
                   <div className="absolute bottom-4 right-4 flex gap-4">
                     <div className="text-center">
-                      <div className="text-4xl font-bold text-[#00E5FF]">1</div>
+                      <div className="text-4xl font-bold text-(--neon-cyan)]">1</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-4xl font-bold text-[#B026FF]">2</div>
+                      <div className="text-4xl font-bold text-(--neon-purple)]">2</div>
                     </div>
                   </div>
                 </div>
@@ -197,10 +197,12 @@ export function FeaturedProject() {
                   key={index}
                   className={`px-4 py-1.5 rounded-full text-sm font-medium ${
                     tag.color === "cyan"
-                      ? "bg-[#00E5FF]/10 text-[#00E5FF] border border-[#00E5FF]/30"
+                      ? "bg-(--neon-cyan)/10 text-(--neon-cyan) border border-(--neon-cyan)/30"
                       : tag.color === "green"
-                      ? "bg-[#22C55E]/10 text-[#22C55E] border border-[#22C55E]/30"
-                      : "bg-[#B026FF]/10 text-[#B026FF] border border-[#B026FF]/30"
+                        ? "bg-(--neon-green)/10 text-(--neon-green) border border-(--neon-green)/30"
+                      : tag.color === "purple"
+                      ? "bg-(--neon-purple)/10 text-(--neon-purple) border border-(--neon-purple)/30"
+                      : ''
                   }`}
                 >
                   {tag.name}

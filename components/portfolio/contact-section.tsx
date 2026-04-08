@@ -65,7 +65,7 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="relative py-20 px-4">
+    <section id="contact" className="relative py-20 px-4 border-t border-white/10">
       <motion.div
         className="max-w-4xl mx-auto"
         variants={containerVariants}
@@ -89,7 +89,7 @@ export function ContactSection() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <motion.a
               href="#inquiry-form"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full font-medium bg-gradient-to-r from-[#00E5FF] to-[#B026FF] text-white shadow-[0_0_30px_rgba(0,229,255,0.4)]"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full font-medium bg-linear-to-r from-primary to-secondary text-white shadow-[0_0_30px_rgba(var(--neon-cyan-rgb),0.4)]"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -115,7 +115,7 @@ export function ContactSection() {
           className="glass-card glass-card-purple rounded-3xl p-8 md:p-10"
         >
           <div className="text-center mb-8">
-            <span className="text-[#B026FF] text-xs font-medium tracking-wider uppercase">
+            <span className="text-(--neon-purple) text-xs font-medium tracking-wider uppercase">
               Project Inquiry
             </span>
             <h3 className="text-2xl font-bold text-white mt-2">
@@ -136,7 +136,7 @@ export function ContactSection() {
                   onChange={(e) =>
                     setFormData({ ...formData, name: e.target.value })
                   }
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-[#00E5FF]/50 transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-(--neon-cyan)/50 transition-colors"
                   placeholder="John Doe"
                 />
               </div>
@@ -150,7 +150,7 @@ export function ContactSection() {
                   onChange={(e) =>
                     setFormData({ ...formData, email: e.target.value })
                   }
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-[#00E5FF]/50 transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-(--neon-cyan)/50 transition-colors"
                   placeholder="john@example.com"
                 />
               </div>
@@ -169,7 +169,7 @@ export function ContactSection() {
                     onClick={() => setFormData({ ...formData, scope })}
                     className={`px-4 py-2 rounded-full text-sm transition-all ${
                       formData.scope === scope
-                        ? "bg-[#00E5FF]/20 text-[#00E5FF] border border-[#00E5FF]/50"
+                        ? "bg-(--neon-cyan)/20 text-(--neon-cyan) border border-(--neon-cyan)/50"
                         : "bg-white/5 text-white/60 border border-white/10 hover:border-white/30"
                     }`}
                   >
@@ -190,13 +190,13 @@ export function ContactSection() {
                   onChange={(e) =>
                     setFormData({ ...formData, budget: e.target.value })
                   }
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#00E5FF]/50 transition-colors appearance-none cursor-pointer"
+                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-(--neon-cyan)/50 transition-colors appearance-none cursor-pointer"
                 >
-                  <option value="" className="bg-[#0B1120]">
+                  <option value="" className="bg-background">
                     Select Budget Range
                   </option>
                   {budgetRanges.map((budget) => (
-                    <option key={budget} value={budget} className="bg-[#0B1120]">
+                    <option key={budget} value={budget} className="bg-background">
                       {budget}
                     </option>
                   ))}
@@ -211,16 +211,16 @@ export function ContactSection() {
                   onChange={(e) =>
                     setFormData({ ...formData, timeline: e.target.value })
                   }
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#00E5FF]/50 transition-colors appearance-none cursor-pointer"
+                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-(--neon-cyan)/50 transition-colors appearance-none cursor-pointer"
                 >
-                  <option value="" className="bg-[#0B1120]">
+                  <option value="" className="bg-background">
                     Select Timeline
                   </option>
                   {timelines.map((timeline) => (
                     <option
                       key={timeline}
                       value={timeline}
-                      className="bg-[#0B1120]"
+                      className="bg-background"
                     >
                       {timeline}
                     </option>
@@ -248,7 +248,7 @@ export function ContactSection() {
             {/* Submit Button */}
             <motion.button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-medium bg-gradient-to-r from-[#00E5FF] to-[#B026FF] text-white shadow-[0_0_30px_rgba(0,229,255,0.4)] hover:shadow-[0_0_40px_rgba(0,229,255,0.6)] transition-shadow"
+              className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-medium bg-linear-to-r from-[#00E5FF] to-[#B026FF] text-white shadow-[0_0_30px_rgba(0,229,255,0.4)] hover:shadow-[0_0_40px_rgba(0,229,255,0.6)] transition-shadow"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >

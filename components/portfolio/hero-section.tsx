@@ -34,7 +34,7 @@ const trustMetrics = [
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center px-4 pt-24 pb-12">
+    <section className="relative min-h-screen flex items-center justify-center px-4 py-20">
       <motion.div
         className="max-w-6xl mx-auto w-full"
         variants={containerVariants}
@@ -48,11 +48,11 @@ export function HeroSection() {
             variants={itemVariants}
           >
             <div className="glass-card glass-card-purple rounded-2xl p-6">
-              <div className="text-4xl text-[#B026FF] mb-4">&ldquo;</div>
+              <div className="text-4xl text-(--neon-purple) mb-4">&ldquo;</div>
               <p className="text-white/80 text-sm leading-relaxed">
                 &ldquo;Technical decisions shouldn&apos;t just solve today&apos;s tickets. They
                 should establish the foundation for a product&apos;s{" "}
-                <span className="text-[#00E5FF]">entire lifecycle</span>.&rdquo;
+                <span className="text-(--neon-cyan)">entire lifecycle</span>.&rdquo;
               </p>
             </div>
           </motion.div>
@@ -65,10 +65,10 @@ export function HeroSection() {
             <div className="glass-card glass-card-cyan rounded-3xl p-8 md:p-10 text-center">
               {/* Badge */}
               <motion.div
-                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#00E5FF]/10 border border-[#00E5FF]/30 mb-6"
+                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-(--neon-cyan)]/10 border border-(--neon-cyan)]/30 mb-6"
                 variants={itemVariants}
               >
-                <span className="text-[#00E5FF] text-xs font-medium tracking-wider uppercase">
+                <span className="text-(--neon-cyan)] text-xs font-medium tracking-wider uppercase">
                   Full-Stack Architecture
                 </span>
               </motion.div>
@@ -97,7 +97,7 @@ export function HeroSection() {
               >
                 <motion.a
                   href="#contact"
-                  className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full font-medium bg-gradient-to-r from-[#00E5FF] to-[#B026FF] text-white shadow-[0_0_30px_rgba(0,229,255,0.4)] hover:shadow-[0_0_40px_rgba(0,229,255,0.6)] transition-shadow"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full font-medium bg-linear-to-r from-primary to-secondary text-white shadow-[0_0_30px_var(--neon-cyan)] hover:shadow-[0_0_40px_var(--neon-cyan)] transition-shadow"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
@@ -141,13 +141,13 @@ export function HeroSection() {
             variants={itemVariants}
           >
             <div className="glass-card rounded-2xl p-4 mb-4">
-              <div className="aspect-video rounded-xl bg-gradient-to-br from-[#0B1120] to-[#1a1a2e] flex items-center justify-center overflow-hidden">
-                <div className="w-full h-full bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNIDIwIDAgTCAwIDAgMCAyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDAsMjI5LDI1NSwwLjEpIiBzdHJva2Utd2lkdGg9IjEiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JpZCkiLz48L3N2Zz4=')] opacity-50" />
+              <div className="aspect-video rounded-xl bg-linear-to-br from-background to-card flex items-center justify-center overflow-hidden">
+                <div className="w-full h-full bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNIDIwIDAgTCAwIDAgMCAyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ2YXIoLS1uZW9uLWN5YW4pIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1vcGFjaXR5PSIwLjEiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JpZCIvPjwvc3ZnPg==')] opacity-50" />
               </div>
             </div>
             <div className="glass-card rounded-2xl p-3 flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-[#00E5FF]/20 flex items-center justify-center">
-                <Code className="w-4 h-4 text-[#00E5FF]" />
+              <div className="w-8 h-8 rounded-full bg-(--neon-cyan)]/20 flex items-center justify-center">
+                <Code className="w-4 h-4 text-(--neon-cyan)]" />
               </div>
               <div className="text-xs">
                 <div className="text-white/50">Latest Commit</div>
@@ -165,7 +165,7 @@ export function HeroSection() {
           <div className="glass-card glass-card-cyan rounded-2xl px-8 py-5 text-center">
             <p className="text-white/80 text-base md:text-lg">
               &ldquo;Technical decisions shouldn&apos;t solve{" "}
-              <span className="text-[#00E5FF]">entire lifecycle</span>.&rdquo;
+              <span className="text-(--neon-cyan)]">entire lifecycle</span>.&rdquo;
             </p>
           </div>
         </motion.div>
