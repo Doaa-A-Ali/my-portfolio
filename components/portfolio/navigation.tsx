@@ -19,21 +19,21 @@ export function Navigation() {
       transition={{ duration: 0.6, ease: "easeOut" }}
     >
       <nav className="max-w-6xl mx-auto">
-        <div className="glass-card rounded-full px-6 py-4 border-b border-white/10 flex items-center justify-between">
+        <div className="glass-card rounded-full px-6 py-4 flex items-center justify-between border border-white/10 shadow-[0_0_30px_rgba(176,38,255,0.1)]">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2">
-            <span className="text-lg font-semibold text-white">
-              Architect.<span className="gradient-text">Doaa</span>
+          <Link href="/" className="flex items-center gap-2 group">
+            <span className="text-lg font-bold text-white tracking-tighter">
+              ARCHITECT.<span className="text-[#B026FF] group-hover:text-[#E0B0FF] transition-colors">DOAA</span>
             </span>
           </Link>
 
           {/* Nav Links - Hidden on mobile */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-10">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
-                className="text-sm text-white/70 hover:text-white transition-colors duration-200"
+                className="text-xs font-bold uppercase tracking-widest text-white/50 hover:text-[#E0B0FF] transition-colors duration-300"
               >
                 {link.name}
               </Link>
@@ -43,7 +43,7 @@ export function Navigation() {
           {/* CTA Button */}
           <motion.a
             href="#contact"
-            className="px-5 py-2 rounded-full text-sm font-medium bg-linear-to-r from-primary to-secondary text-white glow-cyan"
+            className="px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest bg-linear-to-r from-[#B026FF] to-[#7F00FF] text-white shadow-[0_0_20px_rgba(176,38,255,0.3)] hover:shadow-[0_0_30px_rgba(176,38,255,0.5)] transition-all"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >

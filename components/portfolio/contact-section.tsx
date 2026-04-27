@@ -76,11 +76,11 @@ export function ContactSection() {
         {/* CTA Banner */}
         <motion.div
           variants={itemVariants}
-          className="glass-card glass-card-cyan rounded-3xl p-10 text-center mb-12"
+          className="glass-card rounded-3xl p-10 text-center mb-12 border-t-2 border-[#B026FF] shadow-[0_0_50px_rgba(176,38,255,0.15)]"
         >
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
             Let&apos;s Build Something That{" "}
-            <span className="gradient-text">Actually Works.</span>
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-[#B026FF] to-[#E0B0FF]">Actually Works.</span>
           </h2>
           <p className="text-white/60 max-w-xl mx-auto mb-8">
             Currently accepting strategic architectural roles and high-impact project
@@ -89,7 +89,7 @@ export function ContactSection() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <motion.a
               href="#inquiry-form"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full font-medium bg-linear-to-r from-primary to-secondary text-white shadow-[0_0_30px_rgba(var(--neon-cyan-rgb),0.4)]"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full font-medium bg-linear-to-r from-[#B026FF] to-[#7F00FF] text-white shadow-[0_0_30px_rgba(176,38,255,0.4)]"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -98,12 +98,12 @@ export function ContactSection() {
             </motion.a>
             <motion.a
               href="#"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full font-medium bg-white/5 border border-white/20 text-white hover:bg-white/10 transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full font-medium bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-colors"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <FileText className="w-4 h-4" />
-              View CV
+              <FileText className="w-4 h-4 text-[#E0B0FF]" />
+              View Resume
             </motion.a>
           </div>
         </motion.div>
@@ -112,65 +112,42 @@ export function ContactSection() {
         <motion.div
           id="inquiry-form"
           variants={itemVariants}
-          className="glass-card glass-card-purple rounded-3xl p-8 md:p-10"
+          className="glass-card rounded-3xl p-8 border border-white/10 shadow-[0_0_40px_rgba(176,38,255,0.05)]"
         >
-          <div className="text-center mb-8">
-            <span className="text-(--neon-purple) text-xs font-medium tracking-wider uppercase">
-              Project Inquiry
-            </span>
-            <h3 className="text-2xl font-bold text-white mt-2">
-              Tell Me About Your Project
-            </h3>
-          </div>
-
-          <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Name & Email Row */}
-            <div className="grid md:grid-cols-2 gap-6">
-              <div>
-                <label className="block text-white/60 text-sm mb-2">
-                  Your Name
-                </label>
+          <form onSubmit={handleSubmit} className="space-y-8">
+            <div className="grid md:grid-cols-2 gap-8">
+              <div className="space-y-2">
+                <label className="text-xs font-bold text-white/40 uppercase tracking-widest ml-1">Full Name</label>
                 <input
                   type="text"
-                  value={formData.name}
-                  onChange={(e) =>
-                    setFormData({ ...formData, name: e.target.value })
-                  }
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-(--neon-cyan)/50 transition-colors"
-                  placeholder="John Doe"
+                  placeholder="Doaa Ali"
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#B026FF]/50 transition-colors"
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 />
               </div>
-              <div>
-                <label className="block text-white/60 text-sm mb-2">
-                  Email Address
-                </label>
+              <div className="space-y-2">
+                <label className="text-xs font-bold text-white/40 uppercase tracking-widest ml-1">Email Address</label>
                 <input
                   type="email"
-                  value={formData.email}
-                  onChange={(e) =>
-                    setFormData({ ...formData, email: e.target.value })
-                  }
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-(--neon-cyan)/50 transition-colors"
-                  placeholder="john@example.com"
+                  placeholder="doaa@example.com"
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#B026FF]/50 transition-colors"
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 />
               </div>
             </div>
 
-            {/* Project Scope */}
-            <div>
-              <label className="block text-white/60 text-sm mb-2">
-                Project Scope
-              </label>
+            <div className="space-y-4">
+              <label className="text-xs font-bold text-white/40 uppercase tracking-widest ml-1">Project Scope</label>
               <div className="flex flex-wrap gap-2">
                 {projectScopes.map((scope) => (
                   <button
                     key={scope}
                     type="button"
                     onClick={() => setFormData({ ...formData, scope })}
-                    className={`px-4 py-2 rounded-full text-sm transition-all ${
+                    className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${
                       formData.scope === scope
-                        ? "bg-(--neon-cyan)/20 text-(--neon-cyan) border border-(--neon-cyan)/50"
-                        : "bg-white/5 text-white/60 border border-white/10 hover:border-white/30"
+                        ? "bg-[#B026FF] text-white shadow-[0_0_15px_rgba(176,38,255,0.4)]"
+                        : "bg-white/5 text-white/40 border border-white/10 hover:border-[#B026FF]/30"
                     }`}
                   >
                     {scope}
@@ -179,82 +156,23 @@ export function ContactSection() {
               </div>
             </div>
 
-            {/* Budget & Timeline Row */}
-            <div className="grid md:grid-cols-2 gap-6">
-              <div>
-                <label className="block text-white/60 text-sm mb-2">
-                  Estimated Budget
-                </label>
-                <select
-                  value={formData.budget}
-                  onChange={(e) =>
-                    setFormData({ ...formData, budget: e.target.value })
-                  }
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-(--neon-cyan)/50 transition-colors appearance-none cursor-pointer"
-                >
-                  <option value="" className="bg-background">
-                    Select Budget Range
-                  </option>
-                  {budgetRanges.map((budget) => (
-                    <option key={budget} value={budget} className="bg-background">
-                      {budget}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label className="block text-white/60 text-sm mb-2">
-                  Timeline
-                </label>
-                <select
-                  value={formData.timeline}
-                  onChange={(e) =>
-                    setFormData({ ...formData, timeline: e.target.value })
-                  }
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-(--neon-cyan)/50 transition-colors appearance-none cursor-pointer"
-                >
-                  <option value="" className="bg-background">
-                    Select Timeline
-                  </option>
-                  {timelines.map((timeline) => (
-                    <option
-                      key={timeline}
-                      value={timeline}
-                      className="bg-background"
-                    >
-                      {timeline}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            {/* Message */}
-            <div>
-              <label className="block text-white/60 text-sm mb-2">
-                Project Details
-              </label>
+            <div className="space-y-2">
+              <label className="text-xs font-bold text-white/40 uppercase tracking-widest ml-1">Message / Details</label>
               <textarea
-                value={formData.message}
-                onChange={(e) =>
-                  setFormData({ ...formData, message: e.target.value })
-                }
                 rows={4}
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-[#00E5FF]/50 transition-colors resize-none"
-                placeholder="Tell me about your project, goals, and any specific requirements..."
+                placeholder="Tell me about your project..."
+                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#B026FF]/50 transition-colors resize-none"
+                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
               />
             </div>
 
-            {/* Submit Button */}
-            <motion.button
+            <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-medium bg-linear-to-r from-[#00E5FF] to-[#B026FF] text-white shadow-[0_0_30px_rgba(0,229,255,0.4)] hover:shadow-[0_0_40px_rgba(0,229,255,0.6)] transition-shadow"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+              className="w-full py-4 rounded-xl bg-linear-to-r from-[#B026FF] to-[#7F00FF] text-white font-bold tracking-widest uppercase text-sm shadow-[0_0_30px_rgba(176,38,255,0.2)] hover:shadow-[0_0_40px_rgba(176,38,255,0.4)] transition-all flex items-center justify-center gap-3 group"
             >
-              <Send className="w-4 h-4" />
-              Submit Inquiry
-            </motion.button>
+              Send Mission Briefing
+              <Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+            </button>
           </form>
         </motion.div>
       </motion.div>

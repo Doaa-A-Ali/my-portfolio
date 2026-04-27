@@ -47,12 +47,12 @@ export function HeroSection() {
             className="lg:col-span-3 hidden lg:block"
             variants={itemVariants}
           >
-            <div className="glass-card glass-card-purple rounded-2xl p-6">
-              <div className="text-4xl text-(--neon-purple) mb-4">&ldquo;</div>
-              <p className="text-white/80 text-sm leading-relaxed">
+            <div className="glass-card rounded-2xl p-6 border-l-2 border-[#B026FF] shadow-[0_0_20px_rgba(176,38,255,0.1)]">
+              <div className="text-4xl text-[#B026FF] mb-4">&ldquo;</div>
+              <p className="text-foreground/80 text-sm leading-relaxed">
                 &ldquo;Technical decisions shouldn&apos;t just solve today&apos;s tickets. They
                 should establish the foundation for a product&apos;s{" "}
-                <span className="text-(--neon-cyan)">entire lifecycle</span>.&rdquo;
+                <span className="text-[#E0B0FF]">entire lifecycle</span>.&rdquo;
               </p>
             </div>
           </motion.div>
@@ -62,13 +62,13 @@ export function HeroSection() {
             className="lg:col-span-6"
             variants={itemVariants}
           >
-            <div className="glass-card glass-card-cyan rounded-3xl p-8 md:p-10 text-center">
+            <div className="glass-card rounded-3xl p-8 md:p-10 text-center border-t-2 border-[#B026FF] shadow-[0_0_40px_rgba(176,38,255,0.15)]">
               {/* Badge */}
               <motion.div
-                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-(--neon-cyan)]/10 border border-(--neon-cyan)]/30 mb-6"
+                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#B026FF]/10 border border-[#B026FF]/30 mb-6"
                 variants={itemVariants}
               >
-                <span className="text-(--neon-cyan)] text-xs font-medium tracking-wider uppercase">
+                <span className="text-[#E0B0FF] text-xs font-medium tracking-wider uppercase">
                   Full-Stack Architecture
                 </span>
               </motion.div>
@@ -79,12 +79,12 @@ export function HeroSection() {
                 variants={itemVariants}
               >
                 I Architect Web Ecosystems That Turn{" "}
-                <span className="gradient-text">Ideas Into Real Products</span>
+                <span className="text-transparent bg-clip-text bg-linear-to-r from-[#B026FF] to-[#E0B0FF]">Ideas Into Real Products</span>
               </motion.h1>
 
               {/* Subheadline */}
               <motion.p
-                className="text-white/70 text-base md:text-lg mb-8 max-w-xl mx-auto"
+                className="text-foreground/70 text-base md:text-lg mb-8 max-w-xl mx-auto"
                 variants={itemVariants}
               >
                 Full-Stack Architect trained globally by Aga Khan Foundation (AKDN) &amp; RunCodeSchool. I specialize in shipping production-grade platforms.
@@ -97,62 +97,31 @@ export function HeroSection() {
               >
                 <motion.a
                   href="#contact"
-                  className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full font-medium bg-linear-to-r from-primary to-secondary text-white shadow-[0_0_30px_var(--neon-cyan)] hover:shadow-[0_0_40px_var(--neon-cyan)] transition-shadow"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                  className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full font-medium bg-linear-to-r from-[#B026FF] to-[#7F00FF] text-white shadow-[0_0_20px_rgba(176,38,255,0.4)] hover:shadow-[0_0_30px_rgba(176,38,255,0.6)] transition-all"
                 >
-                  Start Strategic Collaboration
+                  Start a Project
                   <ArrowRight className="w-4 h-4" />
                 </motion.a>
-                <motion.a
-                  href="#projects"
-                  className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full font-medium bg-white/5 border border-white/20 text-white hover:bg-white/10 transition-colors"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  See My Work
-                </motion.a>
-              </motion.div>
-
-              {/* Trust Metrics */}
-              <motion.div
-                className="flex flex-wrap justify-center gap-6 md:gap-10"
-                variants={itemVariants}
-              >
-                {trustMetrics.map((metric, index) => (
-                  <div key={index} className="text-center">
-                    <div className="flex items-center justify-center gap-2 mb-1">
-                      <span className="text-2xl md:text-3xl font-bold gradient-text-cyan">
-                        {metric.value}
-                      </span>
-                    </div>
-                    <span className="text-white/50 text-xs uppercase tracking-wider">
-                      {metric.label}
-                    </span>
-                  </div>
-                ))}
               </motion.div>
             </div>
           </motion.div>
 
-          {/* Right Side - Decorative */}
+          {/* Right Metrics Card */}
           <motion.div
-            className="lg:col-span-3 hidden lg:block"
+            className="lg:col-span-3"
             variants={itemVariants}
           >
-            <div className="glass-card rounded-2xl p-4 mb-4">
-              <div className="aspect-video rounded-xl bg-linear-to-br from-background to-card flex items-center justify-center overflow-hidden">
-                <div className="w-full h-full bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNIDIwIDAgTCAwIDAgMCAyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ2YXIoLS1uZW9uLWN5YW4pIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1vcGFjaXR5PSIwLjEiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JpZCIvPjwvc3ZnPg==')] opacity-50" />
-              </div>
-            </div>
-            <div className="glass-card rounded-2xl p-3 flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-(--neon-cyan)]/20 flex items-center justify-center">
-                <Code className="w-4 h-4 text-(--neon-cyan)]" />
-              </div>
-              <div className="text-xs">
-                <div className="text-white/50">Latest Commit</div>
-                <div className="text-white/80">feat: production deploy</div>
-              </div>
+            <div className="grid grid-cols-1 gap-4">
+              {trustMetrics.map((metric, idx) => (
+                <div
+                  key={idx}
+                  className="glass-card p-4 rounded-xl border border-white/5 hover:border-[#B026FF]/30 transition-all group"
+                >
+                  <metric.icon className="w-5 h-5 text-[#B026FF] mb-2 group-hover:scale-110 transition-transform" />
+                  <div className="text-xl font-bold text-white">{metric.value}</div>
+                  <div className="text-xs text-foreground/60">{metric.label}</div>
+                </div>
+              ))}
             </div>
           </motion.div>
         </div>

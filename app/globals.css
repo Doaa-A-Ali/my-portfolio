@@ -4,37 +4,37 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #0B0E1E;
-  --foreground: #E0E0E0;
-  --card: rgba(48, 43, 64, 0.6);
-  --card-foreground: #E0E0E0;
-  --popover: rgba(48, 43, 64, 0.8);
-  --popover-foreground: #E0E0E0;
-  --primary: #7ABAF2;
-  --primary-foreground: #0B0E1E;
-  --secondary: #D99A6D;
-  --secondary-foreground: #E0E0E0;
-  --muted: rgba(110, 123, 141, 0.1);
-  --muted-foreground: rgba(110, 123, 141, 0.6);
-  --accent: #7ABAF2;
-  --accent-foreground: #E0E0E0;
-  --destructive: #ff4444;
-  --destructive-foreground: #E0E0E0;
-  --border: rgba(110, 123, 141, 0.2);
-  --input: rgba(110, 123, 141, 0.05);
-  --ring: #7ABAF2;
-  --radius: 1rem;
+  --background: #05020D;
+  --foreground: #F5F5F7;
+  --card: rgba(20, 10, 35, 0.4);
+  --card-foreground: #F5F5F7;
+  --popover: rgba(20, 10, 35, 0.8);
+  --popover-foreground: #F5F5F7;
+  --primary: #B026FF;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E0B0FF;
+  --secondary-foreground: #F5F5F7;
+  --muted: rgba(138, 43, 226, 0.1);
+  --muted-foreground: rgba(200, 162, 200, 0.6);
+  --accent: #BF40BF;
+  --accent-foreground: #FFFFFF;
+  --destructive: #FF4D4D;
+  --destructive-foreground: #FFFFFF;
+  --border: rgba(176, 38, 255, 0.2);
+  --input: rgba(176, 38, 255, 0.05);
+  --ring: #B026FF;
+  --radius: 1.25rem;
   
-  /* Custom neon colors */
-  --neon-cyan: #7ABAF2;
-  --neon-purple: #D99A6D;
-  --neon-green: #8DE0AF;
-  --neon-pink: #EC4899;
-  --glass-bg: rgba(48, 43, 64, 0.6);
-  --glass-border: rgba(110, 123, 141, 0.2);
-  --neon-cyan-rgb: 122 186 242;
-  --neon-purple-rgb: 217 154 109;
-  --neon-green-rgb: 141 224 175;
+  /* Custom neon colors - Space Purple Theme */
+  --neon-cyan: #7F00FF; /* Deep Violet */
+  --neon-purple: #BF40BF; /* Bright Purple */
+  --neon-lavender: #E0B0FF; /* Soft Lavender */
+  --neon-pink: #FF00FF; /* Vibrant Magenta */
+  --glass-bg: rgba(20, 10, 35, 0.4);
+  --glass-border: rgba(176, 38, 255, 0.3);
+  --neon-cyan-rgb: 127, 0, 255;
+  --neon-purple-rgb: 191, 64, 191;
+  --neon-pink-rgb: 255, 0, 255;
 }
 
 @theme inline {

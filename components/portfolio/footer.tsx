@@ -12,24 +12,24 @@ const navLinks = [
 
 export function Footer() {
   return (
-    <footer className="relative py-20 px-4 border-t border-white/10">
+    <footer className="relative py-20 px-4">
       <div className="max-w-6xl mx-auto">
         <div className="glass-card rounded-2xl px-8 py-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2">
-              <span className="text-lg font-semibold text-white">
-                Architect.<span className="gradient-text">Doaa</span>
+              <span className="text-lg font-bold text-white tracking-tighter">
+                ARCHITECT.<span className="text-[#B026FF]">DOAA</span>
               </span>
             </Link>
 
             {/* Nav Links */}
-            <div className="flex flex-wrap items-center justify-center gap-6">
+            <div className="flex flex-wrap items-center justify-center gap-8">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className="text-sm text-white/60 hover:text-white transition-colors"
+                  className="text-xs font-bold uppercase tracking-widest text-white/40 hover:text-[#E0B0FF] transition-colors"
                 >
                   {link.name}
                 </Link>
@@ -39,7 +39,7 @@ export function Footer() {
             {/* CTA Button */}
             <motion.a
               href="#contact"
-              className="px-5 py-2 rounded-full text-sm font-medium bg-linear-to-r from-primary to-secondary text-white glow-cyan"
+              className="px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest bg-linear-to-r from-[#B026FF] to-[#7F00FF] text-white shadow-[0_0_20px_rgba(176,38,255,0.3)] hover:shadow-[0_0_30px_rgba(176,38,255,0.5)] transition-all"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -48,9 +48,9 @@ export function Footer() {
           </div>
 
           {/* Copyright */}
-          <div className="mt-6 pt-6 border-t border-white/10 text-center">
-            <p className="text-white/40 text-sm">
-              Copyright 2024 All rights reserved.
+          <div className="mt-8 pt-8 border-t border-white/5 text-center">
+            <p className="text-white/20 text-[10px] font-bold uppercase tracking-[0.2em]">
+              © 2026 DOAA ALI • ARCHITECTING EXCELLENCE
             </p>
           </div>
         </div>

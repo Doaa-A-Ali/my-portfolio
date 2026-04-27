@@ -56,8 +56,7 @@ const techStack = [
 ]
 
 export function CapabilitiesSection() {
-  return (
-    <section id="capabilities" className="relative py-20 px-4 border-t border-white/10">
+  return (    <section id="capabilities" className="relative py-20 px-4 border-t border-white/10">
       <motion.div
         className="max-w-6xl mx-auto"
         variants={containerVariants}
@@ -67,7 +66,7 @@ export function CapabilitiesSection() {
       >
         {/* Section Header */}
         <motion.div variants={itemVariants} className="text-center mb-12">
-          <span className="text-(--neon-cyan)] text-xs font-medium tracking-wider uppercase">
+          <span className="text-[#B026FF] text-xs font-medium tracking-wider uppercase">
             Capabilities
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-white mt-2 mb-4">
@@ -84,32 +83,14 @@ export function CapabilitiesSection() {
             <motion.div
               key={index}
               variants={itemVariants}
-              className={`glass-card ${
-                capability.color === "cyan"
-                  ? "glass-card-cyan"
-                  : capability.color === "purple"
-                  ? "glass-card-purple"
-                  : "glass-card-green"
-              } rounded-2xl p-6 group hover:translate-y-1 transition-transform duration-300`}
+              className={`glass-card rounded-2xl p-6 group hover:translate-y-1 transition-all duration-300 border border-white/5 hover:border-[#B026FF]/40 shadow-[0_0_20px_rgba(176,38,255,0.05)]`}
             >
               {/* Icon */}
               <div
-                className={`w-12 h-12 rounded-xl ${
-                  capability.color === "cyan"
-                  ? "bg-(--neon-cyan)]/10"
-                  : capability.color === "purple"
-                  ? "bg-(--neon-purple)]/10"
-                  : "bg-(--neon-green)]/10"
-                } flex items-center justify-center mb-4`}
+                className={`w-12 h-12 rounded-xl bg-[#B026FF]/10 flex items-center justify-center mb-4 border border-[#B026FF]/20`}
               >
                 <capability.icon
-                  className={`w-6 h-6 ${
-                    capability.color === "cyan"
-                      ? "text-(--neon-cyan)]"
-                      : capability.color === "purple"
-                      ? "text-(--neon-purple)]"
-                      : "text-(--neon-green)]"
-                  }`}
+                  className={`w-6 h-6 text-[#E0B0FF]`}
                 />
               </div>
 
@@ -117,60 +98,45 @@ export function CapabilitiesSection() {
               <h3 className="text-xl font-semibold text-white mb-2">
                 {capability.title}
               </h3>
-
+              
               {/* Description */}
-              <p className="text-white/60 text-sm mb-4">
+              <p className="text-white/60 text-sm leading-relaxed mb-6">
                 {capability.description}
               </p>
 
               {/* Progress Bar */}
-              <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                <motion.div
-                  className={`h-full rounded-full ${
-                    capability.color === "cyan"
-                      ? "bg-linear-to-r from-primary to-(--neon-cyan)"
-                      : capability.color === "purple"
-                      ? "bg-linear-to-r from-secondary to-(--neon-purple)"
-                      : "bg-linear-to-r from-(--neon-green) to-(--neon-green)"
-                  }`}
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${capability.progress}%` }}
-                  transition={{ duration: 1, delay: index * 0.2 }}
-                  viewport={{ once: true }}
-                />
+              <div className="space-y-2">
+                <div className="flex justify-between text-xs font-medium">
+                  <span className="text-white/40 uppercase tracking-wider">Mastery</span>
+                  <span className="text-[#B026FF]">{capability.progress}%</span>
+                </div>
+                <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    whileInView={{ width: `${capability.progress}%` }}
+                    transition={{ duration: 1.5, ease: "easeOut" }}
+                    className="h-full bg-linear-to-r from-[#B026FF] to-[#E0B0FF] shadow-[0_0_10px_rgba(176,38,255,0.5)]"
+                  />
+                </div>
               </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Tech Stack */}
-        <motion.div variants={itemVariants} className="glass-card glass-card-cyan rounded-3xl p-8">
-          <h3 className="text-xl font-semibold text-white mb-6 text-center">
-            Tech Stack
-          </h3>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            {techStack.map((tech, index) => (
-              <motion.div
-                key={index}
-                className="glass-card rounded-xl p-4 text-center group hover:border-(--neon-cyan)]/30 transition-colors"
-                whileHover={{ scale: 1.05 }}
-              >
-                <tech.icon className="w-8 h-8 text-(--neon-cyan)] mx-auto mb-2 group-hover:text-(--neon-purple)] transition-colors" />
-                <div className="text-white text-sm font-medium mb-2">
-                  {tech.name}
-                </div>
-                <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden">
-                  <motion.div
-                    className="h-full bg-linear-to-r from-primary to-secondary rounded-full"
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${tech.level}%` }}
-                    transition={{ duration: 0.8, delay: index * 0.1 }}
-                    viewport={{ once: true }}
-                  />
-                </div>
-              </motion.div>
-            ))}
-          </div>
+        {/* Skills Marquee-like grid */}
+        <motion.div
+          variants={itemVariants}
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4"
+        >
+          {techStack.map((tech, index) => (
+            <div
+              key={index}
+              className="glass-card px-4 py-3 rounded-xl border border-white/5 flex items-center gap-3 group hover:border-[#B026FF]/30 transition-all"
+            >
+              <tech.icon className="w-4 h-4 text-[#B026FF] group-hover:scale-110 transition-transform" />
+              <span className="text-sm font-medium text-white/80">{tech.name}</span>
+            </div>
+          ))}
         </motion.div>
       </motion.div>
     </section>

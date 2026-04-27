@@ -25,9 +25,8 @@ const itemVariants = {
 const projects = [
   {
     icon: Github,
-    iconBg: "bg-[var(--neon-cyan)]/10",
-    iconColor: "text-[var(--neon-cyan)]",
-    borderColor: "glass-card-cyan",
+    iconBg: "bg-[#B026FF]/10",
+    iconColor: "text-[#E0B0FF]",
     title: "Code2Lead",
     badge: "Editor",
     description:
@@ -40,9 +39,8 @@ const projects = [
   },
   {
     icon: Heart,
-    iconBg: "bg-[var(--neon-purple)]/10",
-    iconColor: "text-[var(--neon-purple)]",
-    borderColor: "glass-card-purple",
+    iconBg: "bg-[#BF40BF]/10",
+    iconColor: "text-[#E0B0FF]",
     title: "SiSyria",
     badge: "Co-Founder",
     description:
@@ -55,9 +53,8 @@ const projects = [
   },
   {
     icon: Compass,
-    iconBg: "bg-[var(--neon-green)]/10",
-    iconColor: "text-[var(--neon-green)]",
-    borderColor: "glass-card-green",
+    iconBg: "bg-[#7F00FF]/10",
+    iconColor: "text-[#E0B0FF]",
     title: "Ben Edeek",
     badge: "Frontend Dev",
     description:
@@ -71,8 +68,7 @@ const projects = [
 ]
 
 export function OtherProjects() {
-  return (
-    <section className="relative py-20 px-4 border-t border-white/10">
+  return (    <section className="relative py-20 px-4 border-t border-[#B026FF]/10">
       <motion.div
         className="max-w-6xl mx-auto"
         variants={containerVariants}
@@ -96,45 +92,34 @@ export function OtherProjects() {
             <motion.div
               key={index}
               variants={itemVariants}
-              className={`glass-card ${project.borderColor} rounded-2xl p-6 group hover:translate-y-1 transition-transform duration-300`}
+              className={`glass-card rounded-2xl p-6 group hover:translate-y-1 transition-all duration-300 border border-white/5 hover:border-[#B026FF]/30 shadow-[0_0_20px_rgba(176,38,255,0.05)]`}
             >
               {/* Header */}
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-3">
-                  <div
-                    className={`w-10 h-10 rounded-xl ${project.iconBg} flex items-center justify-center`}
-                  >
-                    <project.icon className={`w-5 h-5 ${project.iconColor}`} />
+                  <div className={`p-2 rounded-lg ${project.iconBg} ${project.iconColor} border border-[#B026FF]/20`}>
+                    <project.icon className="w-5 h-5" />
                   </div>
-                  <span className="px-2 py-0.5 rounded text-xs bg-white/10 text-white/60">
-                    {project.badge}
-                  </span>
+                  <h3 className="text-lg font-bold text-white group-hover:text-[#B026FF] transition-colors">
+                    {project.title}
+                  </h3>
                 </div>
-                <motion.a
-                  href="#"
-                  className="text-white/30 hover:text-white/70 transition-colors"
-                  whileHover={{ scale: 1.1 }}
-                >
-                  <ExternalLink className="w-4 h-4" />
-                </motion.a>
+                <span className="text-[10px] uppercase tracking-widest text-white/30 font-bold px-2 py-1 rounded bg-white/5 border border-white/10">
+                  {project.badge}
+                </span>
               </div>
 
-              {/* Title */}
-              <h3 className="text-xl font-semibold text-white mb-3">
-                {project.title}
-              </h3>
-
               {/* Description */}
-              <p className="text-white/60 text-sm mb-5 line-clamp-3">
+              <p className="text-white/60 text-sm leading-relaxed mb-6 h-20 overflow-hidden">
                 {project.description}
               </p>
 
               {/* Tags */}
-              <div className="flex flex-wrap gap-2 mb-5">
+              <div className="flex flex-wrap gap-2 mb-6">
                 {project.tags.map((tag, tagIndex) => (
                   <span
                     key={tagIndex}
-                    className="px-2 py-1 rounded-md text-xs bg-white/5 text-white/50 border border-white/10"
+                    className="text-[10px] font-bold text-[#E0B0FF] bg-[#B026FF]/5 px-2 py-0.5 rounded border border-[#B026FF]/10"
                   >
                     {tag}
                   </span>
@@ -142,14 +127,15 @@ export function OtherProjects() {
               </div>
 
               {/* Links */}
-              <div className="flex gap-4 pt-4 border-t border-white/10">
+              <div className="flex items-center gap-4 pt-4 border-t border-white/5">
                 {project.links.map((link, linkIndex) => (
                   <a
                     key={linkIndex}
                     href={link.href}
-                    className="text-xs text-white/50 hover:text-(--neon-cyan)] transition-colors"
+                    className="text-xs font-bold text-white/40 hover:text-[#B026FF] transition-colors flex items-center gap-1.5 group/link"
                   >
                     {link.label}
+                    <ExternalLink className="w-3 h-3 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform" />
                   </a>
                 ))}
               </div>
